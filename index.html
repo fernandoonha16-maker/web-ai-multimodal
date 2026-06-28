@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web AI Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <header class="app-header">
+            <h1>🤖 Web AI Demo</h1>
+            <div class="header-actions">
+                <button type="button" id="settings-toggle" class="icon-btn" title="Parâmetros">⚙️</button>
+                <button type="button" id="reset-button" class="reset-button">🔄 Nova conversa</button>
+            </div>
+        </header>
+
+        <div class="settings-panel" id="settings-panel" hidden>
+            <div class="param-group">
+                <label for="temperature">Temperature: <span id="temp-value" class="value-display"></span></label>
+                <input type="range" id="temperature" name="temperature" step="0.1">
+                <div class="param-description">Controla a criatividade das respostas. Valores baixos = mais focado,
+                    valores altos = mais criativo</div>
+            </div>
+
+            <div class="param-group">
+                <label for="topK">Top K: <span id="topk-value" class="value-display"></span></label>
+                <input type="number" id="topK" name="topK">
+                <div class="param-description">Limita a seleção às K palavras mais prováveis. Valores menores = mais
+                    previsível</div>
+            </div>
+        </div>
+
+        <main id="output"></main>
+
+        <footer class="composer">
+            <form id="question-form">
+                <!-- Lista canônica acumuladora + pickers temporários (arquivos e pasta) -->
+                <input type="file" id="file-input" accept="image/*,audio/*" multiple hidden>
+                <input type="file" id="file-picker" accept="image/*,audio/*" multiple hidden>
+                <input type="file" id="folder-input" webkitdirectory multiple hidden>
+
+                <span class="file-selected-name" id="file-selected-name"></span>
+                <div class="file-preview" id="file-preview"></div>
+
+                <div class="composer-row">
+                    <div class="attach-buttons">
+                        <button type="button" class="icon-btn" id="file-upload-btn" title="Anexar arquivos">📎</button>
+                        <button type="button" class="icon-btn" id="folder-upload-btn" title="Anexar pasta">📂</button>
+                    </div>
+                    <textarea name="question" id="question" rows="1"
+                        placeholder="Digite sua mensagem... (Enter envia, Shift+Enter quebra linha)"></textarea>
+                    <button type="submit" id="ask-button" class="send-btn" title="Enviar">↑</button>
+                </div>
+            </form>
+
+            <div class="composer-hint">Imagens/áudios devem estar em inglês. A IA pode cometer erros.</div>
+            <div class="copyright">
+                Fernando Oliveira - <span id="year"></span>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module" src="./index.js"></script>
+</body>
+
+</html>
